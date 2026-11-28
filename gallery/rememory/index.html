@@ -1,0 +1,437 @@
+<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="\assets\js\Meting.min.js"></script><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REMEMORY</title>
+<style>
+    :root{
+        --bg:#c3dcb3;
+        --bg-glow:#dcefd2;
+        --bg-deep:#aacb98;
+        --card:#d9e9cf;
+        --card-soft:#c2dab4;
+        --ink:#253a29;
+        --ink-soft:#55705a;
+        --ink-faint:#7f947f;
+        --line:#a8c89a;
+        --line-soft:#bfd6b2;
+        --accent:#3d6b38;
+        --ease:cubic-bezier(.22,.61,.36,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+        min-height:100vh;
+        padding:2.4rem 1.6rem 3.2rem;
+        color:var(--ink);
+        background-color:var(--bg);
+        background-image:
+            radial-gradient(1100px 560px at 12% -8%, var(--bg-glow) 0%, rgba(220,239,210,0) 62%),
+            radial-gradient(900px 520px at 92% 108%, var(--bg-deep) 0%, rgba(170,203,152,0) 62%);
+        background-attachment:fixed;
+        font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+        -webkit-font-smoothing:antialiased;
+    }
+
+    /* ---------- 页头 ---------- */
+    .gallery-header{
+        max-width:1400px;
+        margin:0 auto 1.4rem;
+        padding:0 .2rem 1.4rem;
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:space-between;
+        align-items:flex-end;
+        border-bottom:1px solid var(--line);
+        gap:.9rem 1.2rem;
+    }
+    .header-left{
+        display:flex;
+        align-items:center;
+        gap:1.2rem;
+        flex-wrap:wrap;
+    }
+    .back-home-btn{
+        display:inline-flex;
+        align-items:center;
+        gap:.4rem;
+        background:rgba(255,255,255,.45);
+        padding:.42rem 1.05rem .42rem .85rem;
+        border-radius:40px;
+        font-size:.9rem;
+        color:var(--ink);
+        text-decoration:none;
+        border:1px solid var(--line);
+        backdrop-filter:blur(4px);
+        transition:background .28s var(--ease), border-color .28s var(--ease), transform .2s var(--ease);
+    }
+    .back-home-btn:hover{
+        background:rgba(255,255,255,.8);
+        border-color:var(--accent);
+        transform:translateY(-1px);
+    }
+    .back-arrow{font-size:1.15rem;line-height:1;font-weight:300;}
+
+    .gallery-header h1{
+        font-family:Georgia,"Songti SC","STSong","SimSun",serif;
+        font-weight:400;
+        font-size:clamp(1.7rem,3.4vw,2.15rem);
+        letter-spacing:.06em;
+        line-height:1.1;
+        color:#1a2f20;
+        display:flex;
+        align-items:baseline;
+        gap:.55rem;
+        flex-wrap:wrap;
+    }
+    .gallery-header h1 small{
+        font-family:system-ui,sans-serif;
+        font-size:.66rem;
+        font-weight:400;
+        color:var(--ink-faint);
+        letter-spacing:.32em;
+        text-transform:uppercase;
+    }
+    .gallery-meta{
+        font-size:.82rem;
+        color:var(--ink-soft);
+        letter-spacing:.05em;
+        white-space:nowrap;
+        padding-bottom:.15rem;
+    }
+
+    /* ---------- 标签筛选栏 ---------- */
+    .filter-bar{
+        max-width:1400px;
+        margin:0 auto 2rem;
+        padding:0 .2rem;
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        gap:.5rem;
+    }
+    .filter-label{
+        font-size:.7rem;
+        letter-spacing:.24em;
+        text-transform:uppercase;
+        color:var(--ink-faint);
+        margin-right:.35rem;
+    }
+    .filter-chip{
+        appearance:none;
+        font-family:inherit;
+        font-size:.84rem;
+        letter-spacing:.03em;
+        color:var(--ink-soft);
+        background:rgba(255,255,255,.38);
+        border:1px solid var(--line);
+        padding:.4rem 1rem;
+        border-radius:999px;
+        cursor:pointer;
+        transition:color .26s var(--ease), border-color .26s var(--ease),
+                   background-color .26s var(--ease), transform .18s var(--ease);
+    }
+    .filter-chip:hover{
+        color:var(--ink);
+        border-color:var(--accent);
+        background:rgba(255,255,255,.75);
+    }
+    .filter-chip:active{transform:scale(.97);}
+    .filter-chip.active{
+        background:var(--ink);
+        border-color:var(--ink);
+        color:#e8f2e2;
+    }
+    .filter-chip:focus-visible{
+        outline:1px solid var(--accent);
+        outline-offset:3px;
+    }
+
+    /* ---------- 瀑布流 ---------- */
+    .masonry-grid{
+        max-width:1400px;
+        margin:0 auto;
+        column-count:4;
+        column-gap:1.2rem;
+    }
+
+    @keyframes fadeUp{
+        from{opacity:0;transform:translateY(12px);}
+        to{opacity:1;transform:none;}
+    }
+
+    .photo-item{
+        break-inside:avoid;
+        margin-bottom:1.2rem;
+        background:var(--card);
+        border:1px solid var(--line-soft);
+        border-radius:14px;
+        overflow:hidden;
+        box-shadow:0 1px 2px rgba(37,58,41,.06), 0 10px 26px -20px rgba(37,58,41,.45);
+        transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+        animation:fadeUp .6s var(--ease) backwards;
+    }
+    .photo-item:hover{
+        transform:translateY(-4px);
+        border-color:var(--line);
+        box-shadow:0 2px 5px rgba(37,58,41,.08), 0 24px 40px -26px rgba(37,58,41,.55);
+    }
+
+    .photo-item img{
+        display:block;
+        width:100%;
+        height:auto;
+        background:var(--line-soft);
+        opacity:0;
+        transition:opacity .7s var(--ease), transform 1s var(--ease);
+    }
+    .photo-item img.loaded{opacity:1;}
+    .photo-item img.img-error{opacity:1;min-height:120px;}
+    .photo-item:hover img{transform:scale(1.018);}
+
+    /* ---------- 描述区（浅绿，与背景同色系） ---------- */
+    .photo-caption{
+        padding:.85rem 1rem .95rem;
+        background:var(--card-soft);
+        border-top:1px solid var(--line-soft);
+        display:flex;
+        flex-direction:column;
+        gap:.5rem;
+    }
+    .caption-text{
+        font-size:.88rem;
+        font-weight:350;
+        line-height:1.62;
+        color:#2d4232;
+        word-break:break-word;
+        letter-spacing:.01em;
+    }
+    .caption-tags{
+        display:flex;
+        flex-wrap:wrap;
+        gap:.4rem;
+    }
+    .caption-tag{
+        font-size:.68rem;
+        letter-spacing:.12em;
+        color:#5f7a62;
+        padding:.12rem .55rem;
+        border:1px solid #b2cca4;
+        border-radius:999px;
+        background:rgba(255,255,255,.25);
+        transition:color .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease);
+    }
+    .photo-item:hover .caption-tag{
+        color:var(--accent);
+        border-color:#9bbd8d;
+        background:rgba(255,255,255,.5);
+    }
+
+    /* ---------- 空状态 ---------- */
+    .empty-state{
+        column-span:all;
+        text-align:center;
+        padding:4.5rem 0;
+        font-size:.88rem;
+        color:var(--ink-faint);
+        letter-spacing:.1em;
+    }
+
+    /* ---------- 页脚 ---------- */
+    .gallery-footer{
+        max-width:1400px;
+        margin:3.6rem auto .5rem;
+        padding-top:1.6rem;
+        border-top:1px solid var(--line);
+        text-align:center;
+        font-size:.8rem;
+        color:#6b846d;
+        letter-spacing:.1em;
+        line-height:1.95;
+    }
+    .gallery-footer .foot-sub{
+        font-size:.7rem;
+        color:#829a83;
+        letter-spacing:.16em;
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width:1200px){
+        .masonry-grid{column-count:3;column-gap:1rem;}
+    }
+    @media (max-width:860px){
+        .masonry-grid{column-count:2;column-gap:.9rem;}
+        .gallery-header{flex-direction:column;align-items:flex-start;}
+        .gallery-header h1{font-size:1.75rem;}
+    }
+    @media (max-width:640px){
+        .filter-bar{
+            flex-wrap:nowrap;
+            overflow-x:auto;
+            padding-bottom:.4rem;
+            scrollbar-width:none;
+            -webkit-overflow-scrolling:touch;
+        }
+        .filter-bar::-webkit-scrollbar{display:none;}
+        .filter-chip{flex:0 0 auto;}
+        .filter-label{display:none;}
+    }
+    @media (max-width:480px){
+        body{padding:1.4rem .95rem 2.6rem;}
+        .masonry-grid{column-count:1;column-gap:0;max-width:480px;}
+        .photo-item{margin-bottom:1rem;border-radius:12px;}
+        .photo-caption{padding:.75rem .85rem .85rem;}
+        .caption-text{font-size:.85rem;}
+        .back-home-btn{font-size:.84rem;padding:.35rem .85rem .35rem .65rem;}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+        *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+        .photo-item img{opacity:1;}
+    }
+</style>
+</head>
+<body>
+
+<header class="gallery-header">
+    <div class="header-left">
+        <a href="https://timeby.top" class="back-home-btn" title="返回博客主页">
+            <span class="back-arrow">←</span> 主页
+        </a>
+        <h1><span id="悼亡回忆">悼亡回忆</span></h1>
+    </div>
+    <div class="gallery-meta" id="galleryMeta">共 0 张</div>
+</header>
+
+<!-- 标签筛选栏 · 由 JavaScript 根据照片数据自动生成 -->
+<nav class="filter-bar" id="filterBar">
+</nav>
+
+<!-- 瀑布流相册 · 由 JavaScript 动态生成 -->
+<div class="masonry-grid" id="galleryGrid"></div>
+
+<footer class="gallery-footer">
+    <p>在这世界遍寻从未经历的时间</p>
+    <p class="foot-sub">找不见的回忆，用电子像素代替</p>
+</footer>
+
+<script>
+(function () {
+    // ========== 配置区域 ==========
+    const CDN_BASE  = 'https://cdn.jsdelivr.net/gh/lbmyl/images@master';
+    const CDN_BASE2 = 'https://cdn.jsdmirror.com/gh/lbmyl/images@main';
+
+    const imageList = [
+        { file: 'd1.jpg',  desc: '年份久远，也是辆好车',                       tags: ['D'] },
+        { file: 'd2.jpg',  desc: 'Leslie，我在都匀实习时，保存这张你的照片',     tags: ['D'] },
+        { file: 'd3.jpg',  desc: 'messi，20年开始看你踢球，22年世界杯夺冠，同样充满回忆', tags: ['D'] },
+        { file: 'd4.jpg',  desc: '家里修房子，老家刚被推倒，有点荒凉景象，幺舅付出了很多时间，感谢！', tags: ['记录'] },
+        { file: 'd10.png', desc: '小申来商学院玩，大学时间，难得时光，一起吃了牛肉', tags: ['D'] },
+        { file: 'd11.png', desc: 'hh，大学参加话剧表演了说是',                   tags: ['D'] },
+        { file: 'd12.png', desc: '彼时的水晶华府，还只是土地，彩虹比较显眼，不过后来就起了高楼大厦', tags: ['记录'] },
+        { file: 'd14.jpg', desc: '帅不帅，你白哥',                               tags: ['D'] },
+        { file: 'd15.jpg', desc: '给我侄子搞个大头贴',                           tags: ['侄子'] },
+        { file: 'd16.jpg', desc: '三剑客吗？哈哈，有点意思',                     tags: ['D'] },
+        { file: 'cs.jpg',  desc: '喜欢玩cs，最热爱的时间在遵义渡过，那个时候我刚毕业，一切都很贴切', tags: ['D'] },
+        { file: 'd22.jpg', desc: '在从成都回来仁怀的路上，我想我已被审判，痛苦成为刑罚', tags: ['D'] },
+        { file: 'd23.jpg', desc: '好想去把这些痣全点了，c',                      tags: ['D'] },
+        { file: 'd31.jpg', desc: '可爱的侄子',                                   tags: ['侄子'] },
+        { file: 'd32.jpg', desc: '让我想起来读高中的时候，妈妈也会在我去上学的前天晚上把饭钱放在桌子上，通常是几十块。谢谢老妈', tags: ['D'] },
+        { file: 'd33.jpg', desc: '最近每天上班都能闻见桂花的味道，我现在能分辨出许多味道，真香', tags: ['D'] }
+    ];
+    // ==============================
+
+    const grid      = document.getElementById('galleryGrid');
+    const filterBar = document.getElementById('filterBar');
+    const metaEl    = document.getElementById('galleryMeta');
+    if (!grid || !filterBar || !metaEl) return;
+
+    let currentFilter = 'ALLS';
+
+    function render() {
+        const list = currentFilter === 'ALLS'
+            ? imageList
+            : imageList.filter(p => p.tags && p.tags.includes(currentFilter));
+
+        grid.innerHTML = '';
+
+        list.forEach((item, i) => {
+            const card = document.createElement('div');
+            card.className = 'photo-item';
+            card.style.animationDelay = Math.min(i, 12) * 35 + 'ms';
+
+            const img = document.createElement('img');
+            img.loading  = 'lazy';
+            img.decoding = 'async';
+            img.alt      = item.desc;
+            img.addEventListener('load',  () => img.classList.add('loaded'));
+            img.addEventListener('error', () => img.classList.add('loaded', 'img-error'));
+            img.src = CDN_BASE2 + '/' + item.file;
+            if (img.complete) img.classList.add('loaded');
+            card.appendChild(img);
+
+            const cap = document.createElement('div');
+            cap.className = 'photo-caption';
+
+            const text = document.createElement('span');
+            text.className = 'caption-text';
+            text.textContent = item.desc;
+            cap.appendChild(text);
+
+            if (item.tags && item.tags.length) {
+                const tagWrap = document.createElement('div');
+                tagWrap.className = 'caption-tags';
+                item.tags.forEach(t => {
+                    const tag = document.createElement('span');
+                    tag.className = 'caption-tag';
+                    tag.textContent = t;
+                    tagWrap.appendChild(tag);
+                });
+                cap.appendChild(tagWrap);
+            }
+
+            card.appendChild(cap);
+            grid.appendChild(card);
+        });
+
+        if (list.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'empty-state';
+            empty.textContent = '这个标签下还没有照片。';
+            grid.appendChild(empty);
+        }
+
+        metaEl.textContent = currentFilter === 'ALLS'
+            ? `共 ${list.length} 张`
+            : `${currentFilter} · ${list.length} 张`;
+    }
+
+    const tags = ['ALLS'];
+    imageList.forEach(p => {
+        (p.tags || []).forEach(t => {
+            if (!tags.includes(t)) tags.push(t);
+        });
+    });
+
+    tags.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-chip' + (tag === 'ALLS' ? ' active' : '');
+        btn.textContent = tag;
+        btn.addEventListener('click', () => {
+            if (tag === currentFilter) return;
+            currentFilter = tag;
+            filterBar.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        });
+        filterBar.appendChild(btn);
+    });
+
+    render();
+})();
+</script>
+
+</body>
+</html>
