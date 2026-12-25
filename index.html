@@ -435,6 +435,77 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
 }
 .am-post:hover{border-color:var(--accent2);color:var(--accent2)}
 .am-post time{font-size:11px;color:var(--muted);white-space:nowrap}
+/* 留言板占位框：电脑端悬浮在 Timeline 右侧留白，与花束对称 */
+.guestbook{
+  position:fixed;right:calc(25vw - 340px);top:50%;margin-top:-158px;
+  width:250px;z-index:2;padding:16px;
+  background:rgba(17,18,26,.82);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:var(--radius);
+}
+.gb-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gb-title{font-size:10px;font-weight:500;letter-spacing:.3em;color:var(--accent2);text-transform:uppercase}
+.gb-lead{font-size:14px;margin:0}
+.gb-badge{display:none}
+.gb-form{margin-top:14px}
+.gb-row{display:flex;gap:8px}
+.gb-input,.gb-textarea{
+  width:100%;background:rgba(8,8,12,.55);border:1px solid var(--line);border-radius:9px;
+  padding:8px 10px;color:var(--ink);font-size:12px;outline:none;transition:border-color .2s;
+}
+.gb-input{flex:1 1 0;min-width:0}
+.gb-textarea{margin-top:8px;min-height:74px;resize:vertical;line-height:1.6}
+.gb-input:focus,.gb-textarea:focus{border-color:var(--accent2)}
+.gb-input::placeholder,.gb-textarea::placeholder{color:var(--muted)}
+.gb-foot{margin-top:10px;display:flex;justify-content:flex-end}
+.gb-hint{display:none}
+.gb-foot button.act{padding:6px 14px;font-size:12px}
+.gb-list{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.gb-item{padding:0;background:none;border:0;border-radius:0}
+.gb-item:nth-child(n+2){display:none}
+.gb-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.gb-name{color:var(--ink);font-weight:500}
+.gb-text{margin:5px 0 0;font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.gb-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gb-status{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+.gb-status:empty{display:none}
+.gb-status.err{color:#e08a8a}
+.gb-empty{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:1400px) and (min-width:1300px){
+  .guestbook{right:12px;margin-top:-150px;width:196px;padding:14px}
+  .gb-lead{font-size:13px}
+  .gb-input,.gb-textarea{font-size:11px;padding:7px 9px}
+  .gb-textarea{min-height:66px}
+  .gb-text{font-size:11px}
+}
+@media(max-width:1299px){
+  .guestbook{
+    position:static;width:auto;margin:64px 0 0;padding:36px 0 0;
+    background:none;backdrop-filter:none;border:0;border-top:1px solid var(--line);border-radius:0;
+  }
+  .gb-head{align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .gb-title{font-size:13px;letter-spacing:.35em}
+  .gb-lead{font-size:18px;margin:10px 0 0}
+  .gb-badge{
+    display:inline;font-size:11px;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;letter-spacing:.08em;
+  }
+  .gb-form{
+    margin-top:26px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;
+  }
+  .gb-row{gap:12px}
+  .gb-input,.gb-textarea{padding:10px 14px;font-size:13px;border-radius:10px}
+  .gb-textarea{margin-top:12px;min-height:92px;line-height:1.7}
+  .gb-foot{justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .gb-hint{display:inline;font-size:12px;color:var(--muted)}
+  .gb-foot button.act{padding:9px 20px;font-size:13px}
+  .gb-list{margin-top:24px;padding-top:0;border-top:0;gap:12px}
+  .gb-item:nth-child(n+2){display:block}
+  .gb-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .gb-meta{font-size:12px;gap:10px}
+  .gb-text{margin:10px 0 0;font-size:14px;line-height:1.8;color:var(--ink)}
+}
+@media(max-width:600px){.gb-form{padding:16px}}
 @media(max-width:720px){
   .topbar .section-nav{display:none}
   .daily-quote{padding:14px 16px}
@@ -880,6 +951,33 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
       <p class="am-lead">再回忆 去追寻</p>
       <div class="am-years" id="amYears"></div>
       <div class="am-detail" id="amDetail"></div>
+    </div>
+    <div class="guestbook" id="guestbook">
+      <div class="gb-head">
+        <div>
+          <div class="gb-title">Guestbook</div>
+          <p class="gb-lead">留几句吧</p>
+        </div>
+        <span class="gb-badge">样式预览 · 服务待接入</span>
+      </div>
+      <form class="gb-form" autocomplete="off">
+        <input class="gb-trap" type="text" name="website" tabindex="-1" aria-hidden="true" data-gb-trap>
+        <div class="gb-row">
+          <input class="gb-input" type="text" placeholder="怎么称呼你" aria-label="昵称" maxlength="24" data-gb-name>
+        </div>
+        <textarea class="gb-textarea" placeholder="想说的话，留在这里…" aria-label="留言内容" maxlength="500" data-gb-text></textarea>
+        <div class="gb-foot">
+          <span class="gb-hint">无需登录 · 留言公开可见</span>
+          <button class="act" type="submit" data-gb-submit>留下这句话</button>
+        </div>
+        <div class="gb-status" aria-live="polite"></div>
+      </form>
+      <div class="gb-list">
+        <div class="gb-item">
+          <div class="gb-meta"><span class="gb-name">示例访客</span><span>·</span><span>2026年12月25日</span></div>
+          <p class="gb-text">接入后，留言会按这个样子排在这里。</p>
+        </div>
+      </div>
     </div>
     <div class="site-updated" id="siteUpdated"></div>
   </section>
@@ -1584,6 +1682,75 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
     var el=document.getElementById('siteUpdated');
     if(el&&meta&&meta.pushedAt)el.textContent='本站点上次推送于 '+meta.pushedAt;
   });
+  // 留言板：腾讯云开发 CloudBase 云函数接口（末尾不带斜杠）
+  (function(){
+    var GB_ENDPOINT='https://muddy-crane-d9gbx75def98c6eac.service.tcloudbase.com';
+    var box=document.getElementById('guestbook');
+    if(!box||!GB_ENDPOINT)return;
+    var form=box.querySelector('.gb-form');
+    var nameInput=box.querySelector('[data-gb-name]');
+    var textInput=box.querySelector('[data-gb-text]');
+    var trapInput=box.querySelector('[data-gb-trap]');
+    var submitBtn=box.querySelector('[data-gb-submit]');
+    var list=box.querySelector('.gb-list');
+    var status=box.querySelector('.gb-status');
+    var badge=box.querySelector('.gb-badge');
+    function fmtDate(iso){
+      var d=new Date(iso);
+      if(isNaN(d.getTime()))return '';
+      return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
+    }
+    function setStatus(msg,isErr){
+      if(!status)return;
+      status.textContent=msg||'';
+      status.className='gb-status'+(isErr?' err':'');
+    }
+    function makeItem(m){
+      var item=document.createElement('div');item.className='gb-item';
+      var meta=document.createElement('div');meta.className='gb-meta';
+      var n=document.createElement('span');n.className='gb-name';n.textContent=m.name;
+      var dot=document.createElement('span');dot.textContent='·';
+      var t=document.createElement('span');t.textContent=fmtDate(m.created_at);
+      meta.appendChild(n);meta.appendChild(dot);meta.appendChild(t);
+      var p=document.createElement('p');p.className='gb-text';p.textContent=m.text;
+      item.appendChild(meta);item.appendChild(p);
+      return item;
+    }
+    function render(msgs){
+      list.textContent='';
+      if(!msgs.length){
+        var empty=document.createElement('p');empty.className='gb-empty';
+        empty.textContent='还没有留言，来写第一句吧。';
+        list.appendChild(empty);
+        return;
+      }
+      msgs.forEach(function(m){list.appendChild(makeItem(m));});
+      if(badge)badge.textContent='公开留言 · '+msgs.length+' 条';
+    }
+    function load(){
+      fetch(GB_ENDPOINT+'/api/messages?limit=30',{cache:'no-store'})
+        .then(function(r){if(!r.ok)throw new Error('load '+r.status);return r.json();})
+        .then(function(d){if(!d||!d.ok)throw new Error('load fail');render(d.messages||[]);})
+        .catch(function(){setStatus('留言暂时加载失败',true);});
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=nameInput.value.trim(),text=textInput.value.trim();
+      if(!name||!text){setStatus('昵称和留言都要填哦',true);return;}
+      submitBtn.disabled=true;submitBtn.textContent='发送中…';setStatus('');
+      fetch(GB_ENDPOINT+'/api/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:name,text:text,website:trapInput?trapInput.value:''})
+      }).then(function(r){return r.json().then(function(d){return {ok:r.ok,data:d};});})
+        .then(function(res){
+          if(!res.ok||!res.data||!res.data.ok)throw new Error((res.data&&res.data.error)||'发送失败');
+          textInput.value='';setStatus('已留下，稍后可见');load();
+        }).catch(function(err){setStatus(err.message||'发送失败，稍后再试',true);})
+        .then(function(){submitBtn.disabled=false;submitBtn.textContent='留下这句话';});
+    });
+    load();
+  })();
   function loadScenes(){
     fetchJSON('/data/photos.json',function(list){
       if(!Array.isArray(list)||!list.length)return;
