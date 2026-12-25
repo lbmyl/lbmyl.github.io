@@ -293,6 +293,21 @@ button.act:hover{border-color:var(--accent);color:var(--accent)}
   font-size:13px;line-height:1.7;color:var(--muted);text-align:center;
   padding:0 6px;
 }
+.photo-grid-wrap{margin-top:14px;text-align:center}
+.photo-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  margin-top:16px;text-align:left;
+}
+.photo-grid figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.photo-grid img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;
+  border:1px solid var(--line);cursor:zoom-in;
+}
+.photo-grid figcaption{
+  font-size:11px;line-height:1.5;color:var(--muted);display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+@media(max-width:720px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .lightbox{
   position:fixed;inset:0;z-index:60;background:rgba(8,8,12,.92);display:none;
   align-items:center;justify-content:center;padding:30px;cursor:zoom-out;
@@ -437,10 +452,11 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
 .am-post time{font-size:11px;color:var(--muted);white-space:nowrap}
 /* 留言板占位框：电脑端悬浮在 Timeline 右侧留白，与花束对称 */
 .guestbook{
-  position:fixed;right:calc(25vw - 340px);top:50%;margin-top:-158px;
+  position:fixed;right:calc(25vw - 340px);top:50%;margin-top:-190px;
   width:250px;z-index:2;padding:16px;
-  background:rgba(17,18,26,.82);backdrop-filter:blur(8px);
-  border:1px solid var(--line);border-radius:var(--radius);
+  background:rgba(26,27,39,.92);backdrop-filter:blur(10px);
+  border:1px solid rgba(175,170,255,.28);border-radius:var(--radius);
+  box-shadow:0 10px 34px rgba(0,0,0,.32);
 }
 .gb-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .gb-title{font-size:10px;font-weight:500;letter-spacing:.3em;color:var(--accent2);text-transform:uppercase}
@@ -449,33 +465,42 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
 .gb-form{margin-top:14px}
 .gb-row{display:flex;gap:8px}
 .gb-input,.gb-textarea{
-  width:100%;background:rgba(8,8,12,.55);border:1px solid var(--line);border-radius:9px;
-  padding:8px 10px;color:var(--ink);font-size:12px;outline:none;transition:border-color .2s;
+  width:100%;background:rgba(40,42,58,.92);border:1px solid rgba(190,188,230,.3);border-radius:9px;
+  padding:10px 12px;color:var(--ink);font-size:13px;outline:none;transition:border-color .2s,background .2s;
 }
 .gb-input{flex:1 1 0;min-width:0}
-.gb-textarea{margin-top:8px;min-height:74px;resize:vertical;line-height:1.6}
-.gb-input:focus,.gb-textarea:focus{border-color:var(--accent2)}
-.gb-input::placeholder,.gb-textarea::placeholder{color:var(--muted)}
+.gb-textarea{margin-top:10px;min-height:96px;resize:vertical;line-height:1.6}
+.gb-input:focus,.gb-textarea:focus{border-color:var(--accent2);background:rgba(48,50,70,.95)}
+.gb-input::placeholder,.gb-textarea::placeholder{color:#a6a9bf}
 .gb-foot{margin-top:10px;display:flex;justify-content:flex-end}
 .gb-hint{display:none}
-.gb-foot button.act{padding:6px 14px;font-size:12px}
+.gb-foot button.act{
+  padding:7px 16px;font-size:12px;border-color:rgba(175,170,255,.52);
+  background:rgba(124,108,255,.14);
+}
+.gb-foot button.act:hover{background:rgba(124,108,255,.26)}
 .gb-list{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
-.gb-item{padding:0;background:none;border:0;border-radius:0}
-.gb-item:nth-child(n+2){display:none}
-.gb-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
-.gb-name{color:var(--ink);font-weight:500}
-.gb-text{margin:5px 0 0;font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.gb-item{padding:0;background:none;border:0;border-radius:0;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.gb-item:nth-child(n+5){display:none}
+.gb-list.expanded .gb-item:nth-child(n+5){display:block}
+.gb-name{color:var(--ink);font-weight:600;margin-right:6px}
+.gb-text{font-size:12px;line-height:1.6;color:#c5c8d8;white-space:pre-wrap;word-break:break-word}
+.gb-more{
+  cursor:pointer;justify-self:center;background:none;border:0;
+  color:var(--accent2);font-size:11px;letter-spacing:.04em;padding:4px 6px;margin-top:2px;
+}
+.gb-more:hover{text-decoration:underline}
 .gb-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .gb-status{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
 .gb-status:empty{display:none}
 .gb-status.err{color:#e08a8a}
-.gb-empty{font-size:12px;color:var(--muted);line-height:1.6}
+.gb-empty{font-size:12px;color:#a6a9bf;line-height:1.6}
 @media(max-width:1400px) and (min-width:1300px){
   .guestbook{right:12px;margin-top:-150px;width:196px;padding:14px}
   .gb-lead{font-size:13px}
-  .gb-input,.gb-textarea{font-size:11px;padding:7px 9px}
-  .gb-textarea{min-height:66px}
-  .gb-text{font-size:11px}
+  .gb-input,.gb-textarea{font-size:12px;padding:9px 10px}
+  .gb-textarea{min-height:84px}
+  .gb-item,.gb-text{font-size:11px}
 }
 @media(max-width:1299px){
   .guestbook{
@@ -494,16 +519,15 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
     border-radius:var(--radius);padding:20px;
   }
   .gb-row{gap:12px}
-  .gb-input,.gb-textarea{padding:10px 14px;font-size:13px;border-radius:10px}
-  .gb-textarea{margin-top:12px;min-height:92px;line-height:1.7}
+  .gb-input,.gb-textarea{padding:12px 14px;font-size:14px;border-radius:10px}
+  .gb-textarea{margin-top:12px;min-height:110px;line-height:1.7}
   .gb-foot{justify-content:space-between;gap:12px;flex-wrap:wrap}
   .gb-hint{display:inline;font-size:12px;color:var(--muted)}
   .gb-foot button.act{padding:9px 20px;font-size:13px}
   .gb-list{margin-top:24px;padding-top:0;border-top:0;gap:12px}
-  .gb-item:nth-child(n+2){display:block}
-  .gb-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-  .gb-meta{font-size:12px;gap:10px}
-  .gb-text{margin:10px 0 0;font-size:14px;line-height:1.8;color:var(--ink)}
+  .gb-item:nth-child(n+5){display:block}
+  .gb-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 18px;font-size:14px}
+  .gb-text{font-size:14px;line-height:1.8;color:var(--ink)}
 }
 @media(max-width:600px){.gb-form{padding:16px}}
 @media(max-width:720px){
@@ -924,6 +948,10 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
         <div class="gallery" id="gallery"></div>
         <button class="nav-arrow" id="imgNext" type="button" aria-label="下一张">›</button>
       </div>
+      <div class="photo-grid-wrap reveal">
+        <button class="act" id="photoAllBtn" type="button">查看全部照片</button>
+        <div class="photo-grid" id="photoGrid" style="display:none"></div>
+      </div>
     </div>
   </section>
 
@@ -956,7 +984,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
       <div class="gb-head">
         <div>
           <div class="gb-title">Guestbook</div>
-          <p class="gb-lead">留几句吧</p>
+          <p class="gb-lead">leave a message</p>
         </div>
         <span class="gb-badge">公开留言</span>
       </div>
@@ -973,6 +1001,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
         <div class="gb-status" aria-live="polite"></div>
       </form>
       <div class="gb-list"></div>
+      <button class="gb-more" id="gbMore" type="button" style="display:none">加载更多</button>
     </div>
     <div class="site-updated" id="siteUpdated"></div>
   </section>
@@ -1419,6 +1448,36 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
   document.getElementById('imgPrev').addEventListener('click',function(){goImg(-1);});
   document.getElementById('imgNext').addEventListener('click',function(){goImg(1);});
 
+  // ===== 全部照片：在当前页展开网格，不跳转新链接 =====
+  var photoGrid=document.getElementById('photoGrid');
+  var photoAllBtn=document.getElementById('photoAllBtn');
+  function photoSource(){return (sceneList&&sceneList.length)?sceneList:(FALLBACK.imgs||[]);}
+  function renderPhotoGrid(){
+    if(!photoGrid)return;
+    var list=photoSource();
+    photoGrid.innerHTML='';
+    list.forEach(function(o,idx){
+      var src=typeof o==='string'?o:o.src;
+      var alt=(o&&o.alt)||('影像 '+(idx+1));
+      if(sceneVersion)src+=(src.indexOf('?')<0?'?':'&')+'v='+encodeURIComponent(sceneVersion);
+      var fig=document.createElement('figure');
+      var im=document.createElement('img');
+      setThumb(im,src,720,76);im.loading='lazy';im.alt=alt;im.title=alt;
+      im.addEventListener('click',function(){lbImg.src=src;lbImg.alt=alt;lightbox.classList.add('show');});
+      var cap=document.createElement('figcaption');cap.textContent=alt;
+      fig.appendChild(im);fig.appendChild(cap);photoGrid.appendChild(fig);
+    });
+    if(photoAllBtn)photoAllBtn.textContent='查看全部照片（'+list.length+'）';
+  }
+  if(photoAllBtn){
+    photoAllBtn.addEventListener('click',function(){
+      var open=photoGrid.style.display!=='none';
+      if(!open&&!photoGrid.children.length)renderPhotoGrid();
+      photoGrid.style.display=open?'none':'grid';
+      photoAllBtn.textContent=open?'查看全部照片（'+photoGrid.children.length+'）':'收起全部照片';
+    });
+  }
+
   // ===== 动态数据：读取已发布的 daily 页面 =====
   function parseDaily(html){
     var doc=new DOMParser().parseFromString(html,'text/html');
@@ -1690,6 +1749,8 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
     var list=box.querySelector('.gb-list');
     var status=box.querySelector('.gb-status');
     var badge=box.querySelector('.gb-badge');
+    var moreBtn=box.querySelector('.gb-more');
+    var GB_PREVIEW=4, gbMsgs=[], gbShown=GB_PREVIEW;
     function fmtDate(iso){
       var d=new Date(iso);
       if(isNaN(d.getTime()))return '';
@@ -1702,32 +1763,40 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
     }
     function makeItem(m){
       var item=document.createElement('div');item.className='gb-item';
-      var meta=document.createElement('div');meta.className='gb-meta';
+      var date=fmtDate(m.created_at);
+      if(date)item.title=date;
       var n=document.createElement('span');n.className='gb-name';n.textContent=m.name;
-      var dot=document.createElement('span');dot.textContent='·';
-      var t=document.createElement('span');t.textContent=fmtDate(m.created_at);
-      meta.appendChild(n);meta.appendChild(dot);meta.appendChild(t);
-      var p=document.createElement('p');p.className='gb-text';p.textContent=m.text;
-      item.appendChild(meta);item.appendChild(p);
+      var t=document.createElement('span');t.className='gb-text';t.textContent=m.text;
+      item.appendChild(n);item.appendChild(document.createTextNode(' '));item.appendChild(t);
       return item;
     }
-    function render(msgs){
+    function paintGb(){
       list.textContent='';
-      if(!msgs.length){
+      var shown=gbMsgs.slice(0,gbShown);
+      if(!shown.length){
         var empty=document.createElement('p');empty.className='gb-empty';
         empty.textContent='还没有留言，来写第一句吧。';
         list.appendChild(empty);
-        if(badge)badge.textContent='公开留言';
-        return;
+      }else{
+        shown.forEach(function(m){list.appendChild(makeItem(m));});
       }
-      msgs.forEach(function(m){list.appendChild(makeItem(m));});
-      if(badge)badge.textContent='公开留言 · '+msgs.length+' 条';
+      list.classList.toggle('expanded',gbShown>=gbMsgs.length&&gbMsgs.length>GB_PREVIEW);
+      if(badge)badge.textContent=gbMsgs.length?'公开留言 · '+gbMsgs.length+' 条':'公开留言';
+      if(moreBtn){
+        var rest=gbMsgs.length-gbShown;
+        if(rest>0){moreBtn.style.display='';moreBtn.textContent='加载更多（还有 '+rest+' 条）';}
+        else moreBtn.style.display='none';
+      }
     }
+    function render(msgs){gbMsgs=msgs||[];gbShown=GB_PREVIEW;paintGb();}
+    if(moreBtn)moreBtn.addEventListener('click',function(){gbShown=gbMsgs.length;paintGb();});
     function load(){
       fetch(GB_ENDPOINT+'/api/messages?limit=30',{cache:'no-store'})
         .then(function(r){if(!r.ok)throw new Error('load '+r.status);return r.json();})
         .then(function(d){if(!d||!d.ok)throw new Error('load fail');render(d.messages||[]);})
         .catch(function(){
+          gbMsgs=[];gbShown=GB_PREVIEW;
+          if(moreBtn)moreBtn.style.display='none';
           list.textContent='';
           var fail=document.createElement('p');fail.className='gb-empty';
           fail.textContent='留言暂时没加载出来，稍后再来看看。';
@@ -1749,11 +1818,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
           textInput.value='';setStatus('已留下');
           // 立即把刚写的这条显示在最上方，再向接口同步一次
           var sent=res.data.message;
-          if(sent){
-            var empty=list.querySelector('.gb-empty');if(empty)list.removeChild(empty);
-            list.insertBefore(makeItem(sent),list.firstChild);
-            if(badge)badge.textContent='公开留言 · '+list.querySelectorAll('.gb-item').length+' 条';
-          }
+          if(sent){gbMsgs.unshift(sent);gbShown=GB_PREVIEW;paintGb();}
           load();
         }).catch(function(){setStatus('发送失败，稍后再试',true);})
         .then(function(){submitBtn.disabled=false;submitBtn.textContent='留下这句话';});
@@ -1766,6 +1831,8 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
       sceneList=list;
       sceneVersion=contentVersion(JSON.stringify(list));
       renderImgs(pickRandom(list,IMAGE_COUNT));
+      if(photoGrid&&photoGrid.style.display!=='none')renderPhotoGrid();
+      else if(photoAllBtn)photoAllBtn.textContent='查看全部照片（'+list.length+'）';
     });
   }
   function loadSongs(){
