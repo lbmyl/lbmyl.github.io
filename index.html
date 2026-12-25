@@ -1746,7 +1746,15 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
       }).then(function(r){return r.json().then(function(d){return {ok:r.ok,data:d};});})
         .then(function(res){
           if(!res.ok||!res.data||!res.data.ok)throw new Error((res.data&&res.data.error)||'发送失败');
-          textInput.value='';setStatus('已留下，稍后可见');load();
+          textInput.value='';setStatus('已留下');
+          // 立即把刚写的这条显示在最上方，再向接口同步一次
+          var sent=res.data.message;
+          if(sent){
+            var empty=list.querySelector('.gb-empty');if(empty)list.removeChild(empty);
+            list.insertBefore(makeItem(sent),list.firstChild);
+            if(badge)badge.textContent='公开留言 · '+list.querySelectorAll('.gb-item').length+' 条';
+          }
+          load();
         }).catch(function(){setStatus('发送失败，稍后再试',true);})
         .then(function(){submitBtn.disabled=false;submitBtn.textContent='留下这句话';});
     });
