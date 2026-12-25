@@ -1717,7 +1717,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
         var empty=document.createElement('p');empty.className='gb-empty';
         empty.textContent='还没有留言，来写第一句吧。';
         list.appendChild(empty);
-        if(badge)badge.textContent='公开留言 · 0 条';
+        if(badge)badge.textContent='公开留言';
         return;
       }
       msgs.forEach(function(m){list.appendChild(makeItem(m));});
