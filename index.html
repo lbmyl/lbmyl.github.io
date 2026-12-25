@@ -958,7 +958,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
           <div class="gb-title">Guestbook</div>
           <p class="gb-lead">留几句吧</p>
         </div>
-        <span class="gb-badge">样式预览 · 服务待接入</span>
+        <span class="gb-badge">公开留言</span>
       </div>
       <form class="gb-form" autocomplete="off">
         <input class="gb-trap" type="text" name="website" tabindex="-1" aria-hidden="true" data-gb-trap>
@@ -972,12 +972,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
         </div>
         <div class="gb-status" aria-live="polite"></div>
       </form>
-      <div class="gb-list">
-        <div class="gb-item">
-          <div class="gb-meta"><span class="gb-name">示例访客</span><span>·</span><span>2026年12月25日</span></div>
-          <p class="gb-text">接入后，留言会按这个样子排在这里。</p>
-        </div>
-      </div>
+      <div class="gb-list"></div>
     </div>
     <div class="site-updated" id="siteUpdated"></div>
   </section>
@@ -1722,6 +1717,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
         var empty=document.createElement('p');empty.className='gb-empty';
         empty.textContent='还没有留言，来写第一句吧。';
         list.appendChild(empty);
+        if(badge)badge.textContent='公开留言 · 0 条';
         return;
       }
       msgs.forEach(function(m){list.appendChild(makeItem(m));});
@@ -1731,7 +1727,12 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
       fetch(GB_ENDPOINT+'/api/messages?limit=30',{cache:'no-store'})
         .then(function(r){if(!r.ok)throw new Error('load '+r.status);return r.json();})
         .then(function(d){if(!d||!d.ok)throw new Error('load fail');render(d.messages||[]);})
-        .catch(function(){setStatus('留言暂时加载失败',true);});
+        .catch(function(){
+          list.textContent='';
+          var fail=document.createElement('p');fail.className='gb-empty';
+          fail.textContent='留言暂时没加载出来，稍后再来看看。';
+          list.appendChild(fail);
+        });
     }
     form.addEventListener('submit',function(e){
       e.preventDefault();
@@ -1746,7 +1747,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
         .then(function(res){
           if(!res.ok||!res.data||!res.data.ok)throw new Error((res.data&&res.data.error)||'发送失败');
           textInput.value='';setStatus('已留下，稍后可见');load();
-        }).catch(function(err){setStatus(err.message||'发送失败，稍后再试',true);})
+        }).catch(function(){setStatus('发送失败，稍后再试',true);})
         .then(function(){submitBtn.disabled=false;submitBtn.textContent='留下这句话';});
     });
     load();
