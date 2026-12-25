@@ -482,16 +482,23 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
 .gb-foot{margin-top:10px;display:flex;justify-content:flex-end}
 .gb-hint{display:none}
 .gb-foot button.act{
-  padding:7px 16px;font-size:12px;border-color:rgba(175,170,255,.72);
+  padding:7px 18px;font-size:11px;font-weight:600;letter-spacing:.18em;
+  border-color:rgba(175,170,255,.72);
   background:rgba(124,108,255,.24);
 }
 .gb-foot button.act:hover{background:rgba(124,108,255,.26)}
 .gb-list{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
-.gb-item{padding:0;background:none;border:0;border-radius:0;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.gb-item{
+  display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;gap:7px;
+  padding:8px 10px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(175,170,255,.16);border-left:2px solid rgba(124,108,255,.7);
+  border-radius:8px;font-size:12px;line-height:1.6;overflow-wrap:anywhere;
+}
 .gb-item:nth-child(n+5){display:none}
-.gb-list.expanded .gb-item:nth-child(n+5){display:block}
-.gb-name{color:var(--ink);font-weight:600;margin-right:6px}
-.gb-text{font-size:12px;line-height:1.6;color:#c5c8d8;white-space:pre-wrap;word-break:break-word}
+.gb-list.expanded .gb-item:nth-child(n+5){display:grid}
+.gb-name{color:#c0b5ff;font-weight:600;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.gb-sep{color:rgba(190,188,230,.45);font-weight:300}
+.gb-text{font-size:12px;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word}
 .gb-more{
   cursor:pointer;justify-self:center;background:none;border:0;
   color:var(--accent2);font-size:11px;letter-spacing:.04em;padding:4px 6px;margin-top:2px;
@@ -508,6 +515,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
   .gb-input,.gb-textarea{font-size:12px;padding:9px 10px}
   .gb-textarea{min-height:84px}
   .gb-item,.gb-text{font-size:11px}
+  .gb-foot button.act{padding:6px 12px;font-size:10px}
 }
 @media(max-width:1299px){
   .guestbook{
@@ -533,10 +541,11 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
   .gb-textarea{margin-top:12px;min-height:110px;line-height:1.7}
   .gb-foot{justify-content:space-between;gap:12px;flex-wrap:wrap}
   .gb-hint{display:inline;font-size:12px;color:var(--muted)}
-  .gb-foot button.act{padding:9px 20px;font-size:13px}
+  .gb-foot button.act{padding:9px 22px;font-size:12px;letter-spacing:.16em}
   .gb-list{margin-top:24px;padding-top:0;border-top:0;gap:12px}
-  .gb-item:nth-child(n+5){display:block}
-  .gb-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 18px;font-size:14px}
+  .gb-item:nth-child(n+5){display:grid}
+  .gb-item{background:var(--card);border:1px solid var(--line);border-left:2px solid rgba(124,108,255,.7);border-radius:var(--radius);padding:13px 18px;font-size:14px}
+  .gb-name{max-width:160px}
   .gb-text{font-size:14px;line-height:1.8;color:var(--ink)}
 }
 @media(max-width:600px){.gb-form{padding:16px}}
@@ -1006,7 +1015,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
         <textarea class="gb-textarea" placeholder="想说的话，留在这里…" aria-label="留言内容" maxlength="500" data-gb-text></textarea>
         <div class="gb-foot">
           <span class="gb-hint">无需登录 · 留言公开可见</span>
-          <button class="act" type="submit" data-gb-submit>留下这句话</button>
+          <button class="act" type="submit" data-gb-submit>LEAVE</button>
         </div>
         <div class="gb-status" aria-live="polite"></div>
       </form>
@@ -1775,8 +1784,9 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
       var date=fmtDate(m.created_at);
       if(date)item.title=date;
       var n=document.createElement('span');n.className='gb-name';n.textContent=m.name;
+      var sep=document.createElement('span');sep.className='gb-sep';sep.textContent='|';
       var t=document.createElement('span');t.className='gb-text';t.textContent=m.text;
-      item.appendChild(n);item.appendChild(document.createTextNode(' '));item.appendChild(t);
+      item.appendChild(n);item.appendChild(sep);item.appendChild(t);
       return item;
     }
     function paintGb(){
@@ -1830,7 +1840,7 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
           if(sent){gbMsgs.unshift(sent);gbShown=GB_PREVIEW;paintGb();}
           load();
         }).catch(function(){setStatus('发送失败，稍后再试',true);})
-        .then(function(){submitBtn.disabled=false;submitBtn.textContent='留下这句话';});
+        .then(function(){submitBtn.disabled=false;submitBtn.textContent='LEAVE';});
     });
     load();
   })();
