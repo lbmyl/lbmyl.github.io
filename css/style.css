@@ -381,11 +381,6 @@ div {
   content: "\f07c";
   padding-right: 0.3em;
 }
-.post .post-meta #busuanzi_value_page_pv:before {
-  font-family: "FontAwesome";
-  content: "\f024";
-  padding-right: 0.3em;
-}
 .post .ds-thread-count {
   padding: 0;
   margin: 15px 0 0;

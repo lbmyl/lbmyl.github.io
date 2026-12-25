@@ -1685,43 +1685,37 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
       if(!Array.isArray(list)||!list.length)return;
       postsData=list;
       showPosts(url);
+      buildFilters(list);
       renderDailyQuote(list);
       renderArchiveMap(list);
     });
   }
-  // 标签 / 分类按钮：来源为分类页侧栏的分类列表与标签云
-  function loadFilters(){
-    if(!window.DOMParser)return;
-    var s=Date.now()+'-'+Math.random().toString(36).slice(2,8);
-    fetchPage([
-      '/categories/index.html?_='+s,
-      '/categories/?_='+s
-    ],function(html){
-      var doc=new DOMParser().parseFromString(html,'text/html');
-      var bar=document.getElementById('filterBar');
-      bar.innerHTML='';
-      function addBtn(name,url,active){
-        if(!name||!url)return;
-        var b=document.createElement('button');
-        b.type='button';b.className='filter-btn'+(active?' active':'');
-        b.textContent=name;b.setAttribute('data-url',url);
-        bar.appendChild(b);
-      }
-      addBtn('全部','/posts/',true);
-      Array.prototype.forEach.call(doc.querySelectorAll('.category-list-link'),function(a){
-        addBtn((a.textContent||'').trim(),a.getAttribute('href')||'',false);
-      });
-      Array.prototype.forEach.call(doc.querySelectorAll('.tagcloud a'),function(a){
-        addBtn((a.textContent||'').trim(),a.getAttribute('href')||'',false);
-      });
-      bar.addEventListener('click',function(e){
-        var b=e.target&&e.target.closest?e.target.closest('.filter-btn'):null;
-        if(!b||!bar.contains(b))return;
-        Array.prototype.forEach.call(bar.querySelectorAll('.filter-btn'),function(x){x.classList.remove('active');});
-        b.classList.add('active');
-        loadPosts(b.getAttribute('data-url'));
-      });
-      return true;
+  // 标签 / 分类按钮：直接从 posts.json 派生，不再依赖侧栏组件
+  function buildFilters(list){
+    var bar=document.getElementById('filterBar');
+    if(!bar)return;
+    bar.innerHTML='';
+    function addBtn(name,url,active){
+      if(!name||!url)return;
+      var b=document.createElement('button');
+      b.type='button';b.className='filter-btn'+(active?' active':'');
+      b.textContent=name;b.setAttribute('data-url',url);
+      bar.appendChild(b);
+    }
+    var cats=[],tags=[],seenC={},seenT={};
+    (list||[]).forEach(function(p){
+      (p.categories||[]).forEach(function(c){if(c&&!seenC[c]){seenC[c]=1;cats.push(c);}});
+      (p.tags||[]).forEach(function(t){if(t&&!seenT[t]){seenT[t]=1;tags.push(t);}});
+    });
+    addBtn('全部','/posts/',true);
+    cats.forEach(function(c){addBtn(c,'/categories/'+encodeURIComponent(c)+'/',false);});
+    tags.forEach(function(t){addBtn(t,'/tags/'+encodeURIComponent(t)+'/',false);});
+    bar.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('.filter-btn'):null;
+      if(!b||!bar.contains(b))return;
+      Array.prototype.forEach.call(bar.querySelectorAll('.filter-btn'),function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      loadPosts(b.getAttribute('data-url'));
     });
   }
   function loadDaily(){
@@ -1864,7 +1858,6 @@ footer a{margin:0 10px;border-bottom:1px solid var(--line)}
   renderDays(FALLBACK.days);
   renderImgs(pickRandom(FALLBACK.imgs,IMAGE_COUNT));
   refreshAll();
-  loadFilters();
   // 首屏兜底：仅当 posts.json 抓取失败/超时导致没有 desc 时，用中性固定句占位（不含任何可能过时的文章描述）；
   // 正常流程 posts.json 一到就会打字，正常访问看不到这句。
   var HERO_NEUTRAL='把时间留在每一行字里';
